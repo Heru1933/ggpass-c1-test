@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GGPass C-1 self-verify — AUTH_SUCCESS capture</title>
+<style>body{font-family:sans-serif;max-width:900px;margin:20px auto;padding:0 12px}iframe{width:100%;height:620px;border:1px solid #888}pre{background:#111;color:#0f0;padding:12px;white-space:pre-wrap;word-break:break-all}</style>
+</head>
+<body>
+<h1>GGPass C-1 — AUTH_SUCCESS capture (own account only)</h1>
+<p>Log in inside the iframe below <b>as yourself, with your own GGPass test account</b>.
+This page only logs messages from your own login. If the iframe refuses to load,
+check the browser console for a frame-ancestors / X-Frame-Options error.</p>
+<iframe id="gg" src="https://ggpass.com/?callbackMethod=postMessage"></iframe>
+<h2>Captured messages</h2>
+<pre id="log">Waiting for postMessage...</pre>
+<script>
+const log = document.getElementById('log');
+window.addEventListener('message', (e) => {
+  const line = '[' + new Date().toISOString() + '] origin=' + e.origin + ' data=' + JSON.stringify(e.data);
+  log.textContent += '\n' + line;
+  console.log('GGPASS MSG', e.origin, e.data);
+  if (e.data && e.data.message === 'AUTH_SUCCESS') {
+    window.__authSuccess = e.data;
+    document.title = 'AUTH_SUCCESS captured';
+  }
+});
+</script>
+</body>
+</html>
